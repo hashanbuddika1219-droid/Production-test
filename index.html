@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Production Sheet</title>
+<style>
+:root{--bg:#f4f4f2;--pn:#fff;--tx:#1a1a1a;--ln:#9aa3ad;--mu:#667;--ac:#1f5fbf;--am:#ffd27a;--ok:#1a8a3a;--bad:#c62828;--hd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--pn:#1b1c1f;--tx:#eee;--ln:#555c66;--mu:#9aa;--ac:#6ea8ff;--am:#8a6410;--ok:#5fd07f;--bad:#ff7b72;--hd:#2a2d36}}
+:root[data-theme="dark"]{--bg:#111;--pn:#1b1c1f;--tx:#eee;--ln:#555c66;--mu:#9aa;--ac:#6ea8ff;--am:#8a6410;--ok:#5fd07f;--bad:#ff7b72;--hd:#2a2d36}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:12px system-ui,"Noto Sans Sinhala",sans-serif;overflow:hidden}
+#app{position:fixed;top:0;left:0;display:flex;flex-direction:column;transform-origin:0 0;background:var(--bg)}
+#bar{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--hd);align-items:center}
+#bar label{display:flex;align-items:center;gap:2px;font-weight:600}
+#bar input{font:inherit;padding:2px 3px;border:1px solid var(--ln);border-radius:4px;background:var(--pn);color:var(--tx)}
+button{font:inherit;font-weight:700;padding:5px 8px;border:1px solid var(--ln);border-radius:5px;background:var(--pn);color:var(--tx)}
+#pal{display:flex;gap:3px;padding:3px 4px;background:var(--hd);overflow-x:auto;align-items:center;border-top:1px solid var(--ln)}
+#pal button{padding:4px 7px;min-width:30px;flex:none}
+#pal button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#shs{display:flex;gap:3px}#shs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}#tabs{display:flex;gap:4px;padding:3px 4px;background:var(--hd);overflow-x:auto;align-items:center;border-top:1px solid var(--ln)}#tabs button{flex:none}#tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}#nm{flex:none;font-weight:700;color:var(--ac);margin-left:6px}
+#sc{flex:1;overflow:auto}
+#wrap{position:relative}
+#st{position:absolute;top:0;left:0;width:1190px;transform-origin:0 0;background:var(--pn)}
+table{border-collapse:collapse;table-layout:fixed;width:1190px}tr.ta td:nth-child(-n+5){background:rgba(31,95,191,.16)}tr.tb td:nth-child(-n+5){background:rgba(26,138,58,.26)}td.tm{cursor:pointer}td.bk{font-size:10px;text-align:left;padding-left:3px}td.dn{font-weight:700;color:var(--bad)}#sm{padding:6px;font-weight:700}#ov{position:absolute;inset:0;background:var(--bg);overflow:auto;z-index:20;display:none;padding:6px}#ov img{width:100%;display:block;margin:6px 0;border:1px solid var(--ln)}
+td{border:1px solid var(--ln);height:24px;padding:0;text-align:center;font-size:12px;overflow:hidden;white-space:nowrap}
+tr.sh td{background:var(--hd);text-align:left;padding:4px 6px;height:auto;font-size:13px}
+tr.sh input{border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:700 13px system-ui;padding:3px}
+tr.hd td{background:var(--hd);font-weight:700;font-size:10px;height:16px}
+td.tm{font-size:11px;font-weight:600}
+td input.n{width:100%;height:100%;box-sizing:border-box;border:0;background:transparent;color:var(--tx);font:700 13px system-ui;text-align:center;padding:0}
+td.o,td.t{font-weight:700}
+td.o.ok{color:var(--ok)}td.o.bad{color:var(--bad)}
+td.g{font-weight:800;font-size:10px;cursor:pointer}
+td.g.f{background:var(--am)}
+td.g.pd{outline:2px solid var(--ac);outline-offset:-2px}
+.st{float:right;font-weight:700;color:var(--ac)}
+.nt{padding:6px;display:flex;gap:8px}.nt div{flex:1;font-weight:700}
+.nt textarea{display:block;width:100%;height:50px;box-sizing:border-box;background:var(--pn);color:var(--tx);border:1px solid var(--ln);font:inherit}
+#ts{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:6px 12px;border-radius:6px;display:none;z-index:9}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script></head><body>
+<div id="app">
+ <div id="bar">
+  <label>Date <input type="date" id="dt"></label>
+  <label>Machine <input id="mc" size="5"></label>
+  <label>Speed <input id="sp" type="number" inputmode="numeric" style="width:52px"></label>
+  <label>Open <input id="op" inputmode="numeric" style="width:64px" placeholder="start"></label>
+  <span>Target/hr (85%): <b id="tg">0</b></span>
+  <span>Grand total: <b id="gt">0</b></span>
+  <span id="shs"></span><button id="zm">−</button><button id="zp">+</button><button id="rt">↻ Auto</button><button id="xl">📊 Excel</button><button id="wa">📲 Report</button><button id="sh1">📤 Share</button><button id="sha">📤 Share all pages</button><button id="cp">Copy text</button><button id="cl">Clear</button>
+ </div>
+ <div id="tabs"></div>
+ <div id="pal"></div>
+ <div id="sc"><div id="wrap"><div id="st"></div></div></div>
+ <div id="ov"></div><div id="ts"></div>
+</div>
+<script>
+const CODES=["A Packing Stopped","B Delayed Start","C Machine Stop","D Lunch & Tea Break","E Envelop Unit","F Stapler Gun Bag side","G Stapler Gun Tag","H Thread Unite","I Crimping Unit","J Bag Gripper","K Bag Folding Unit","L Tag Break","M Tag Unit","N Paper Scissor","O Paper Break","P Center Wheel","Q Dosing Unit","R Bag Counter","S Electrical Failures","T Thread Cutter/pipe","U Bag Counter Unit","V Bottom Folder","W No Tea / No Materials","X Non Planned speed loss","Y Planned speed loss","Z Power Cuts","FP Filter Paper change","AW Wire change","TG Tag change","TD Thread change","EV Envelop change","PO PRO/Changeover","MC Mach/Change over","NPO Not Planned PRO/Changeover","NMC Not Planned Mach/Change over","PM PM","HR HR","NW NW","MS MS"];
+const SH=[
+{n:"Day 06.00am – 02.00pm",r:["06.00-07.00","07.00-08.00","08.00-09.00","09.00-10.00","10.00-11.00","11.00-12.00","12.00-13.00","13.00-14.00"]},
+{n:"Evening 02.00pm – 10.00pm",r:["14.00-15.00","15.00-16.00","16.00-17.00","17.00-18.00","18.00-19.00","19.00-20.00","20.00-21.00","21.00-22.00"]},
+{n:"Night 10.00pm – 06.00am",r:["22.00-23.00","23.00-24.00","24.00-01.00","01.00-02.00","02.00-03.00","03.00-04.00","04.00-05.00","05.00-06.00"]}];
+const HALF=new Set([]);
+const $=s=>document.querySelector(s), esc=s=>String(s==null?"":s).replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const num=x=>+String(x).replace(/[^\d.]/g,"")||0;
+let P=[],PP=[],rm=0,er0="",S,key,sel=null,rng=false,pend=null,mode="auto",z=1,T=[],fitS=1;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fresh=(d,m,sp)=>({date:d,machine:m,speed:sp,open:"",sh:[{o:"",t:"",p:""},{o:"",t:"",p:""},{o:"",t:"",p:""}],r:{},n:["",""]});
+function toast(t){const e=$("#ts");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",1800)}
+function save(){try{localStorage.setItem(key,JSON.stringify(S));localStorage.setItem("ps_last",JSON.stringify({d:S.date,m:S.machine,sp:S.speed,p:P}))}catch(e){}}
+function open_(d,m,sp){key="ps1:"+d+"|"+m;let LP=null;try{LP=JSON.parse(localStorage.getItem("ps_p:"+d))}catch(e){}P=LP||(PP.length?PP.slice():[m]);if(!P.includes(m))P.push(m);PP=P;sl(d);renderTabs(m);let L=null;try{L=JSON.parse(localStorage.getItem(key))}catch(e){}S=L||fresh(d,m,sp);$("#dt").value=S.date;$("#mc").value=S.machine;$("#sp").value=S.speed;$("#op").value=S.open;build();update();vw();layout()}
+function build(){
+ let h='<table><colgroup><col style="width:64px"><col style="width:76px"><col style="width:58px"><col style="width:62px"><col style="width:38px">'+'<col style="width:24px">'.repeat(30)+'<col style="width:44px"><col style="width:126px"></colgroup>',i=0;
+ SH.forEach((s,k)=>{const d=S.sh[k];
+  h+=`<tr class="sh" data-s="${k}"><td colspan="37"><b>${s.n}</b> &nbsp; Order No <input data-k="${k}" data-f="o" value="${esc(d.o)}" size="9"> STD <input data-k="${k}" data-f="s" value="${esc(d.s)}" size="7"> Type <input data-k="${k}" data-f="t" value="${esc(d.t)}" size="9"> Operator <input data-k="${k}" data-f="p" value="${esc(d.p)}" size="9"><span class="b2" data-k="${k}" style="display:none"> &nbsp; <b style="color:var(--ok)">Tea 2</b> Order No <input data-k="${k}" data-f="o2" value="${esc(d.o2)}" size="9"> STD <input data-k="${k}" data-f="s2" value="${esc(d.s2)}" size="7"> Type <input data-k="${k}" data-f="t2" value="${esc(d.t2)}" size="9"></span><span class="st" id="st${k}"></span></td></tr>`;
+  h+='<tr class="hd" data-s="'+k+'"><td>Time ⇄</td><td>Counter</td><td>Output</td><td>Total</td><td>Scrap</td>'+[...Array(30)].map((_,j)=>`<td>${(j+1)*2}</td>`).join("")+"<td>Down</td><td>Breakdown</td></tr>";
+  s.r.forEach(l=>{const r=S.r[i]||{c:{}};
+   h+=`<tr data-i="${i}" data-s="${k}"><td class="tm">${l}</td><td><input class="n" data-f="r" inputmode="numeric" value="${esc(r.r||"")}"></td><td class="o"></td><td class="t"></td><td><input class="n" data-f="s" inputmode="numeric" value="${esc(r.s||"")}"></td>`+[...Array(30)].map((_,j)=>{const c=(r.c||{})[j]||"";return `<td class="g${c?" f":""}" data-c="${j}">${c}</td>`}).join("")+'<td class="dn"></td><td class="bk"></td></tr>';i++});
+ });
+ h+=`</table><div id="sm"></div><div id="ch"></div><div id="bch"></div><div class="nt"><div>Day shift notes<textarea data-n="0">${esc(S.n[0])}</textarea></div><div>Night shift notes<textarea data-n="1">${esc(S.n[1])}</textarea></div></div>`;
+ $("#st").innerHTML=h;T=[...document.querySelectorAll("tr[data-i]")];
+}
+function update(){
+ const tg=(+S.speed||0)*60*.85;let prev=num(S.open),grand=0,i=0;
+ SH.forEach((s,k)=>{let cum=0,hrs=0,ta=0,tb=0;
+  s.r.forEach(l=>{const tr=T[i],r=S.r[i]||{},w=HALF.has(l)?.5:1,oc=tr.children[2],tc=tr.children[3];
+   if(r.r!==undefined&&r.r!==""){const v=num(r.r);let o=v-prev,rs=false;if(o<0){o=v;rs=true}prev=v;cum+=o;hrs+=w;{const q=S.sh[k].cr;if(q!==undefined&&i-k*8>=q)tb+=o;else ta+=o}oc.textContent=o+(rs?" ↺":"");tc.textContent=cum;oc.className="o "+(tg?(o>=tg*w?"ok":"bad"):"")}
+   else{oc.textContent="";tc.textContent="";oc.className="o"}
+   i++});
+  grand+=cum;$("#st"+k).textContent="Total "+cum.toLocaleString()+(S.sh[k].cr!==undefined?" (A "+ta.toLocaleString()+" / B "+tb.toLocaleString()+")":"")+(hrs&&tg?" · "+Math.round(cum/(tg*hrs)*100)+"% of target":"");
+  S.sh[k].tot=cum;S.sh[k].ta=ta;S.sh[k].tb=tb});
+ $("#gt").textContent=grand.toLocaleString();$("#tg").textContent=Math.round(tg).toLocaleString();S.grand=grand;dn();
+}
+function cs(){const h=new Date().getHours();return h>=6&&h<14?0:h>=14&&h<22?1:2}
+let vs=3;
+function vw(){document.querySelectorAll("#st tr[data-s]").forEach(t=>t.style.display=(vs===3||+t.dataset.s===vs)?"":"none");$("#shs").innerHTML=["6–2","2–10","10–6","All"].map((t,i)=>`<button data-v="${i}" class="${i===vs?"on":""}">${t}</button>`).join("")}
+function rt(){const f=n=>(+n).toLocaleString("en-US"),ic=["☀️","🌆","🌙"],nm=["DAY 06:00–14:00","EVENING 14:00–22:00","NIGHT 22:00–06:00"],ln="━━━━━━━━━━━━━━";
+ const L=["📋 *PRODUCTION REPORT*","🏭 Machine: *"+S.machine+"*","📅 Date: *"+S.date+"*","⚙️ Speed "+S.speed+" | Target/hr "+$("#tg").textContent];let i=0;
+ SH.forEach((s,k)=>{const d=S.sh[k],R=["```","Time".padEnd(5)+"  "+"Output".padStart(6)+"  "+"Scrap".padStart(5)+"  "+"Down".padStart(5)];let n=0;
+  s.r.forEach(l=>{const c=T[i].children,r=S.r[i]||{};if(r.r){n++;const cd=c[36].textContent[0]==="a"?"":c[36].textContent;R.push(l.slice(0,2)+"-"+l.slice(6,8)+"  "+f(parseInt(c[2].textContent)).padStart(6)+"  "+String(r.s||"-").padStart(5)+"  "+(c[35].textContent||"-").padStart(5)+(cd?" "+cd:"")+(c[2].classList.contains("bad")?" 🔻":" ✅"))}i++});
+  if(!n)return;R.push("```");
+  const inf=[d.o&&"Order No "+d.o,d.s&&"STD "+d.s,d.t&&"Type "+d.t,d.p&&"Op "+d.p].filter(Boolean).join(" | ");
+  L.push("",ln,ic[k]+" *"+nm[k]+"*");if(inf)L.push(inf);L.push(R.join("\n"),"📦 "+$("#st"+k).textContent)});
+ L.push("",ln,"✅ *GRAND TOTAL: "+$("#gt").textContent+"*","🔧 Breakdown: "+(S.dsum||"-"));if(S.n[0])L.push("📝 Day: "+S.n[0]);if(S.n[1])L.push("📝 Night: "+S.n[1]);return L.join("\n")}
+function rt0(){const L=[`*${S.machine}* – ${S.date}`,`Speed ${S.speed} | Target/hr ${$("#tg").textContent}`];let i=0;
+ SH.forEach((s,k)=>{L.push("",`*${s.n}* – ${$("#st"+k).textContent}`);const d=S.sh[k];if(d.o||d.t||d.p)L.push([d.o&&"Order "+d.o,d.t&&"Type "+d.t,d.p&&d.p].filter(Boolean).join(" | "));
+  s.r.forEach(l=>{const c=T[i].children,r=S.r[i]||{};if(r.r)L.push(`${l}  out ${c[2].textContent}  total ${c[3].textContent}`+(r.s?`  scrap ${r.s}`:"")+(c[35].textContent?`  down ${c[35].textContent}`:"")+(c[36].textContent&&c[36].textContent[0]!=="a"?` (${c[36].textContent})`:""));i++})});
+ L.push("",`*Grand total ${$("#gt").textContent}*`,"Breakdown: "+(S.dsum||"-"));if(S.n[0])L.push("Day: "+S.n[0]);if(S.n[1])L.push("Night: "+S.n[1]);return L.join("\n")}
+function waSend(){const t=rp();let w=null;try{w=window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}catch(e){}
+ if(w)return;const o=$("#ov");o.innerHTML='<button id="oc">✕ Close</button> <a href="https://wa.me/?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener" style="padding:6px 10px;font-weight:700">📲 Open WhatsApp</a> <span>Blocked here – select all, copy, paste in WhatsApp</span><textarea id="rtx" style="width:100%;height:80%"></textarea>';$("#rtx").value=t;o.style.display="block";$("#oc").onclick=()=>o.style.display="none";try{navigator.clipboard.writeText(t)}catch(e){}}
+function cx(){SH.forEach((s,k)=>{const cr=S.sh[k].cr;document.querySelectorAll('tr[data-i][data-s="'+k+'"]').forEach((t,j)=>{t.classList.toggle("ta",cr!==undefined&&j<cr);t.classList.toggle("tb",cr!==undefined&&j>=cr)});const b=document.querySelector('.b2[data-k="'+k+'"]');if(b)b.style.display=cr!==undefined?"":"none"})}
+function rp(){const pg=[];P.forEach(n=>{let x=null;if(n===S.machine)x=S;else{try{x=JSON.parse(localStorage.getItem("ps1:"+S.date+"|"+n))}catch(e){}}if(x)pg.push(x)});
+ const d=S.date.split("-").reverse().join("."),sn=["6-2","2-10","10-6"],B=[];
+ pg.forEach(x=>{let prev=num(x.open),i=0;const m=x.machine,nu=(m.match(/(\d+)\s*$/)||[])[1]||m,pf=m.replace(/\s*\d+\s*$/,"")||m;
+  SH.forEach((s,k)=>{let cum=0,cb=0;s.r.forEach(()=>{const r=x.r[i]||{};if(r.r!==undefined&&r.r!==""){const v=num(r.r);let o=v-prev;if(o<0)o=v;prev=v;cum+=o;const c2=(x.sh[k]||{}).cr;if(c2!==undefined&&i-k*8>=c2)cb+=o}i++});
+   cum-=cb;if(cum>0&&(vs===3||vs===k)){const h=x.sh[k]||{};B.push(`Production deatails ${d} \nPT Machine\nSpeed ${x.speed}\nSTD - ${h.s||""}\nOrder No - ${h.o||""}\nShift ${sn[k]}\nMachine ${nu}${h.p?"\nOperator - "+h.p:""}\n *${cum}/=* `.replace("PT Machine",pf+" Machine"))}
+   if(cb>0&&(vs===3||vs===k)){const h=x.sh[k]||{};B.push("Production deatails "+d+" \n"+pf+" Machine\nSpeed "+x.speed+"\nSTD - "+(h.s2||"")+"\nOrder No - "+(h.o2||"")+"\nShift "+sn[k]+"\nMachine "+nu+(h.p?"\nOperator - "+h.p:"")+"\n *"+cb+"/=* ")}})});
+ return B.join("\n\n")||"No data yet"}
+const XE=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),r1=v=>Math.round(v*10)/10;
+function xcell(ref,v,st,f){const s=st?` s="${st}"`:"";
+ if(f!==undefined)return `<c r="${ref}"${s}><f>${XE(f)}</f>${typeof v==="number"?`<v>${v}</v>`:""}</c>`;
+ if(v===""||v==null)return st?`<c r="${ref}"${s}/>`:"";
+ return typeof v==="number"?`<c r="${ref}"${s}><v>${v}</v></c>`:`<c r="${ref}"${s} t="inlineStr"><is><t>${XE(v)}</t></is></c>`}
+function xsheet(x){
+ const sp=+x.speed||0,tg=sp*60*.85,L="ABCDEFGHIJKLMNOP",rows=[],row=(n,c)=>`<row r="${n}">${c.join("")}</row>`;const BL=bdRows(x);if(!BL.length)BL.push(["No breakdown",0]);const bq=r=>{const q=BL[r-5];return q?[xcell("Q"+r,q[0],9),xcell("R"+r,q[1],4)]:[]};let prev=num(x.open),i=0,tot=[0,0,0],ta=0,tb=0,loss=0,mkd=0,left=0,cnt=0,rr=5;
+ rows.push(row(1,[xcell("A1","Production Report - "+x.machine+" - "+x.date,5)]));
+ rows.push(row(2,[xcell("A2","Speed (bags/min)",2),xcell("B2",sp,3),xcell("C2","Target / hr (85%)",2),xcell("D2",tg,3,"B2*60*0.85")]));
+ rows.push(row(3,[xcell("A3","Open counter",2),xcell("B3",x.open===""||x.open==null?"":num(x.open),3),xcell("C3","Operators",2),xcell("D3",["Day","Evening","Night"].map((n,k)=>n+": "+((x.sh[k]||{}).p||"-")).join("   |   "))]));
+ rows.push(row(4,["Shift","Time","Tea","Order No","STD","Type","Counter","Output","Shift total","Scrap","Auto loss (min)","Marked (min)","Down left (min)","Breakdown codes","Target / hr","Operator"].map((t,j)=>xcell(L[j]+4,t,1)).concat([xcell("Q4","Breakdown (machine)",1),xcell("R4","Minutes",1)])));
+ SH.forEach((s,k)=>{const h=x.sh[k]||{},cr=h.cr;let cum=0;
+  s.r.forEach((l,j)=>{const r=x.r[i]||{},c=r.c||{},B=cr!==undefined&&j>=cr,n=Object.keys(c).length*2,has=r.r!==undefined&&r.r!=="",v=num(r.r);let o="",ls="",lf="";
+   if(has){o=v-prev;if(o<0)o=v;prev=v;cum+=o;cnt++;ls=r1(Math.min(60,Math.max(0,60-o/(sp||1))));lf=Math.max(0,r1(ls-n));loss+=ls;left+=lf;if(B)tb+=o;else ta+=o}else if(n){lf=n;left+=n}
+   mkd+=n;const m={};Object.values(c).forEach(q=>m[q]=(m[q]||0)+2);const codes=Object.entries(m).map(q=>q[0]+" "+q[1]+"m").join(", "),ss=5+k*8,t=B?7:6,e=B?[h.o2,h.s2,h.t2]:[h.o,h.s,h.t],
+   P=rr===5?"$B$3":`IFERROR(LOOKUP(2,1/(G$5:G${rr-1}<>""),G$5:G${rr-1}),$B$3)`;
+   rows.push(row(rr,[xcell("A"+rr,["Day","Evening","Night"][k],t),xcell("B"+rr,l.slice(0,2)+"-"+l.slice(6,8),t),xcell("C"+rr,B?"B":"A",t),xcell("D"+rr,e[0]||"",9),xcell("E"+rr,e[1]||"",9),xcell("F"+rr,e[2]||"",9),
+    xcell("G"+rr,has?v:"",3),xcell("H"+rr,o,3,`IF(G${rr}="","",IF(G${rr}>=${P},G${rr}-${P},G${rr}))`),xcell("I"+rr,has?cum:"",3,`IF(H${rr}="","",SUM(H$${ss}:H${rr}))`),xcell("J"+rr,r.s?num(r.s):"",3),
+    xcell("K"+rr,ls,4,`IF(H${rr}="","",ROUND(MIN(60,MAX(0,60-H${rr}/$B$2)),1))`),xcell("L"+rr,n,4),xcell("M"+rr,lf,4,`IF(H${rr}="",IF(L${rr}>0,L${rr},""),MAX(0,ROUND(K${rr}-L${rr},1)))`),xcell("N"+rr,codes,9),xcell("O"+rr,tg,3,"$D$2"),xcell("P"+rr,h.p||"",9),...bq(rr)]));
+   rr++;i++});tot[k]=cum});
+ const g=tot[0]+tot[1]+tot[2],sm=[["Day total (06-14)","SUM(H5:H12)",tot[0]],["Evening total (14-22)","SUM(H13:H20)",tot[1]],["Night total (22-06)","SUM(H21:H28)",tot[2]],["GRAND TOTAL","SUM(H5:H28)",g],["Target (hours with data)","COUNT(H5:H28)*D2",cnt*tg],["Achievement %",'IF(B35=0,"",B34/B35)',cnt&&tg?g/(cnt*tg):""],["Total loss (min)","SUM(K5:K28)",r1(loss)],["Marked (min)","SUM(L5:L28)",mkd],["Unassigned (min)","SUM(M5:M28)",r1(left)]];
+ if(x.sh.some(h=>h&&h.cr!==undefined))sm.push(["Tea A total",'SUMIF(C5:C28,"A",H5:H28)',ta],["Tea B total",'SUMIF(C5:C28,"B",H5:H28)',tb]);
+ rows.push(row(30,[xcell("A30","SUMMARY",1),xcell("B30","",1)]));
+ sm.forEach((q,j)=>rows.push(row(31+j,[xcell("A"+(31+j),q[0],j===3?2:9),xcell("B"+(31+j),typeof q[2]==="number"?q[2]:"",j===5?8:(j>=6&&j<=8?4:3),q[1])])));
+ const W=[24,8,6,14,16,12,10,10,12,8,14,13,14,24,12,16,36,10];
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${W.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.join("")}</sheetData><drawing r:id="rId1"/></worksheet>`}
+const XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT="http://schemas.openxmlformats.org/officeDocument/2006/relationships/",
+ rel=l=>XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(r=>`<Relationship Id="${r[0]}" Type="${RT}${r[1]}" Target="${r[2]}"/>`).join("")}</Relationships>`;
+function xchart(q,title){const ser=(i,col,tx,v,ln)=>`<c:ser><c:idx val="${i}"/><c:order val="${i}"/><c:tx><c:strRef><c:f>${q}!$${tx}$4</c:f></c:strRef></c:tx><c:spPr>${ln?`<a:ln w="28575"><a:solidFill><a:srgbClr val="${col}"/></a:solidFill><a:prstDash val="dash"/></a:ln>`:`<a:solidFill><a:srgbClr val="${col}"/></a:solidFill>`}</c:spPr>${ln?'<c:marker><c:symbol val="none"/></c:marker>':'<c:invertIfNegative val="0"/><c:dLbls><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>'}<c:cat><c:strRef><c:f>${q}!$B$5:$B$28</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>${q}!$${v}$5:$${v}$28</c:f></c:numRef></c:val>${ln?'<c:smooth val="0"/>':""}</c:ser>`;
+ return XH+`<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:r><a:t>${XE("Hourly Output vs Target - "+title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>${ser(0,"1F5FBF","H","H",0)}<c:gapWidth val="60"/><c:axId val="111"/><c:axId val="112"/></c:barChart><c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>${ser(1,"C62828","O","O",1)}<c:marker val="1"/><c:axId val="111"/><c:axId val="112"/></c:lineChart><c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="112"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/><c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines/><c:numFmt formatCode="#,##0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx></c:plotArea><c:legend><c:legendPos val="b"/></c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>`}
+const XD=XH+'<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>43</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>13</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>68</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Chart 1"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor><xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>70</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>13</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>95</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="3" name="Chart 2"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId2"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>',
+ XS=XH+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9DEE9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE7F9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD5EFDC"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF9AA3AD"/></left><right style="thin"><color rgb="FF9AA3AD"/></right><top style="thin"><color rgb="FF9AA3AD"/></top><bottom style="thin"><color rgb="FF9AA3AD"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1"/><xf numFmtId="9" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function bdNm(c){const f=CODES.find(x=>x.split(" ")[0]===c);return f?f.slice(c.length+1):""}
+function bdRows(x){const m={};let i=0,un=0,prev=num(x.open);const sp=+x.speed||1;
+ SH.forEach(s=>s.r.forEach(()=>{const r=x.r[i]||{},c=r.c||{};let n=0;for(const j in c){m[c[j]]=(m[c[j]]||0)+2;n+=2}
+  if(r.r!==undefined&&r.r!==""){const v=num(r.r);let o=v-prev;if(o<0)o=v;prev=v;un+=Math.max(0,Math.min(60,Math.max(0,60-o/sp))-n)}i++}));
+ const R=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,23).map(q=>[q[0]+" - "+bdNm(q[0]),q[1]]);un=r1(un);if(un>0)R.push(["Unassigned (auto from output)",un]);return R}
+function bchart(){const R=bdRows(S),W=1190,rh=24,H=34+Math.max(R.length,1)*rh,mx=Math.max(...R.map(r=>r[1]),1),bx=300;
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;font:12px sans-serif"><text x="6" y="16" font-weight="700" fill="var(--tx)">Machine breakdown (minutes)</text>`;
+ R.forEach((r,j)=>{const y=26+j*rh,w=(W-bx-90)*r[1]/mx;g+=`<text x="6" y="${y+15}" fill="var(--tx)" font-weight="700">${XE(r[0])}</text><rect x="${bx}" y="${y+2}" width="${w}" height="${rh-8}" fill="${r[0].startsWith("Unassigned")?"var(--mu)":"#e8710a"}" opacity=".9"/><text x="${bx+w+6}" y="${y+15}" fill="var(--tx)" font-weight="700">${r[1]} min</text>`});
+ if(!R.length)g+=`<text x="6" y="46" fill="var(--mu)">No breakdown marked yet</text>`;$("#bch").innerHTML=g+"</svg>"}
+function xchart2(q,n,title){return XH+`<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:r><a:t>${XE("Machine Breakdown (minutes) - "+title)}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="bar"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:ser><c:idx val="0"/><c:order val="0"/><c:tx><c:strRef><c:f>${q}!$R$4</c:f></c:strRef></c:tx><c:spPr><a:solidFill><a:srgbClr val="E8710A"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/><c:dLbls><c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls><c:cat><c:strRef><c:f>${q}!$Q$5:$Q$${4+n}</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>${q}!$R$5:$R$${4+n}</c:f></c:numRef></c:val></c:ser><c:gapWidth val="50"/><c:axId val="211"/><c:axId val="212"/></c:barChart><c:catAx><c:axId val="211"/><c:scaling><c:orientation val="maxMin"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="212"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="212"/><c:scaling><c:orientation val="minMax"/><c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:majorGridlines/><c:numFmt formatCode="0.0" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="211"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx></c:plotArea><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>`}
+function xlsxFiles(pg){const F={},N=[],CT="application/vnd.openxmlformats-officedocument.";
+ pg.forEach((x,n)=>{let nm=String(x.machine).replace(/[:\\\/?*\[\]]/g," ").slice(0,26)||"Sheet",b=nm,c=2;while(N.includes(nm))nm=b+" "+c++;N.push(nm);const k=n+1;
+  F[`xl/worksheets/sheet${k}.xml`]=xsheet(x);F[`xl/worksheets/_rels/sheet${k}.xml.rels`]=rel([["rId1","drawing",`../drawings/drawing${k}.xml`]]);
+  F[`xl/drawings/drawing${k}.xml`]=XD;F[`xl/drawings/_rels/drawing${k}.xml.rels`]=rel([["rId1","chart",`../charts/chart${k}.xml`],["rId2","chart",`../charts/chartb${k}.xml`]]);
+  F[`xl/charts/chart${k}.xml`]=xchart("'"+nm.replace(/'/g,"''")+"'",x.machine+" - "+x.date);F[`xl/charts/chartb${k}.xml`]=xchart2("'"+nm.replace(/'/g,"''")+"'",Math.max(1,bdRows(x).length),x.machine+" - "+x.date)});
+ F["xl/styles.xml"]=XS;
+ F["xl/workbook.xml"]=XH+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${N.map((n,j)=>`<sheet name="${XE(n)}" sheetId="${j+1}" r:id="rId${j+1}"/>`).join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`;
+ F["xl/_rels/workbook.xml.rels"]=rel(N.map((n,j)=>["rId"+(j+1),"worksheet",`worksheets/sheet${j+1}.xml`]).concat([["rId"+(N.length+1),"styles","styles.xml"]]));
+ F["_rels/.rels"]=rel([["rId1","officeDocument","xl/workbook.xml"]]);
+ F["[Content_Types].xml"]=XH+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}spreadsheetml.styles+xml"/>${N.map((n,j)=>`<Override PartName="/xl/worksheets/sheet${j+1}.xml" ContentType="${CT}spreadsheetml.worksheet+xml"/><Override PartName="/xl/drawings/drawing${j+1}.xml" ContentType="${CT}drawing+xml"/><Override PartName="/xl/charts/chart${j+1}.xml" ContentType="${CT}drawingml.chart+xml"/><Override PartName="/xl/charts/chartb${j+1}.xml" ContentType="${CT}drawingml.chart+xml"/>`).join("")}</Types>`;
+ return F}
+function pagesData(){const pg=[];P.forEach(n=>{let x=null;if(n===S.machine)x=S;else{try{x=JSON.parse(localStorage.getItem("ps1:"+S.date+"|"+n))}catch(e){}}if(x)pg.push(x)});return pg}
+async function exportXl(){if(typeof JSZip==="undefined"){toast("Excel library not loaded (internet needed)");return}
+ const z=new JSZip(),F=xlsxFiles(pagesData());for(const p in F)z.file(p,F[p]);
+ const b=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),fn="Production-"+S.date+".xlsx";let dl=null;try{dl=await claude.use("downloads")}catch(e){}
+ const f=new File([b],fn,{type:b.type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:fn,text:rp()});return}}catch(e){if(e&&e.name==="AbortError")return}
+ if(dl){let ok=0;try{await dl.save({filename:fn,data:b});ok=1;toast("Saved \u2713 Opening WhatsApp \u2013 attach the Excel file from Files")}catch(e){if(!e||e.code!=="declined")toast("Save failed: "+((e&&e.code)||"error"))}if(ok)setTimeout(waSend,900);return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Downloaded \u2013 opening WhatsApp");setTimeout(waSend,900)}
+function chart(){const W=1190,H=240,pl=8,R=[];let i=0;SH.forEach((s,k)=>s.r.forEach((l,j)=>{const o=parseInt(T[i].children[2].textContent),cr=S.sh[k].cr;R.push({h:l.slice(0,2),o:isNaN(o)?null:o,b:cr!==undefined&&j>=cr,d:T[i].children[35].textContent});i++}));
+ const tg=(+S.speed||0)*60*.85,mx=Math.max(tg,...R.map(r=>r.o||0),1)*1.12,bw=(W-pl*2)/R.length,y=v=>H-40-(v/mx)*(H-70);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;font:11px sans-serif"><text x="6" y="14" font-weight="700" fill="var(--tx)">Hourly output vs target (${Math.round(tg).toLocaleString()}/hr) \u00b7 red numbers = down time left (min)</text>`;
+ R.forEach((r,j)=>{const x=pl+j*bw;if(r.o!==null){const t=y(r.o);g+=`<rect x="${x+3}" y="${t}" width="${bw-6}" height="${H-40-t}" fill="${r.b?"var(--ok)":"var(--ac)"}" opacity=".85"/><text x="${x+bw/2}" y="${t-3}" text-anchor="middle" fill="var(--tx)" font-weight="700">${r.o.toLocaleString()}</text>`}
+  g+=`<text x="${x+bw/2}" y="${H-26}" text-anchor="middle" fill="var(--mu)">${r.h}</text>`;if(r.d)g+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" fill="var(--bad)" font-weight="700">${r.d.replace("~","")}</text>`});
+ g+=`<line x1="${pl}" x2="${W-pl}" y1="${y(tg)}" y2="${y(tg)}" stroke="var(--bad)" stroke-dasharray="6 4" stroke-width="2"/></svg>`;$("#ch").innerHTML=g}
+function sl(d){try{localStorage.setItem("ps_p:"+d,JSON.stringify(P))}catch(e){}}
+function renderTabs(m){$("#tabs").innerHTML=P.map((p,i)=>`<button data-p="${i}" class="${p===m?"on":""}">${esc(p)}</button>`).join("")+'<button id="ap">+ Page</button><button id="rp">✕ Remove page</button>'}
+function bk(m){return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+" "+x[1]+"m").join(", ")}
+function dn(){cx();const all={};let i=0,tot=0,au=0;
+ SH.forEach((s,k)=>{let sm=0;s.r.forEach(l=>{const c=(S.r[i]||{}).c||{},m={},o=parseInt(T[i].children[2].textContent),w=HALF.has(l)?.5:1,rate=(+S.speed||0);let n=0,a=0;for(const j in c){m[c[j]]=(m[c[j]]||0)+2;all[c[j]]=(all[c[j]]||0)+2;n+=2}
+  const has=rate&&!isNaN(o);if(has)a=Math.round(Math.min(60*w,Math.max(0,(rate*60*w-o)/rate))*10)/10;const rem=has?Math.max(0,Math.round((a-n)*10)/10):n;sm+=rem;au+=a;T[i].children[35].textContent=rem?(has?"~":"")+rem+"m":(n?"0m":"");T[i].children[36].textContent=(n?bk(m):"")+(has&&a>0?(n?" | ":"")+(rem?"left "+rem+"m":"✓"):"");i++});
+  sm=Math.round(sm*10)/10;tot+=sm;if(sm)$("#st"+k).textContent+=" · Down "+sm+"m"});
+ S.dsum=(Object.keys(all).length?bk(all)+" | ":"")+"Loss "+Math.round(au*10)/10+" min, unassigned "+Math.round(tot*10)/10+" min";$("#sm").textContent="Breakdown: "+(S.dsum||"none");chart();bchart()}
+function draw(){const W=1190,q=3,H=30+SH.reduce((a,q,k)=>a+16+(S.sh[k].cr!==undefined?70:48),0)+24*22+390+bdRows(S).length*20,c=document.createElement("canvas");c.width=W*q;c.height=H*q;const g=c.getContext("2d");g.scale(q,q);
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#888";g.lineWidth=.7;
+ const tx=(t,x,y,f,a,col,mw)=>{g.fillStyle=col||"#111";g.font=f||"12px sans-serif";g.textAlign=a||"left";mw?g.fillText(t,x,y,mw):g.fillText(t,x,y)};
+ const B=[0,64,140,198,260,298],GE=1018,DE=1062,cell=(x,y,w,h,f)=>{if(f){g.fillStyle=f;g.fillRect(x,y,w,h)}g.strokeRect(x,y,w,h)},bf="bold 10px sans-serif",bg="bold 13px sans-serif";
+ tx(`${S.machine}  |  ${S.date}  |  Speed ${S.speed}  |  Target/hr ${$("#tg").textContent}  |  Grand total ${$("#gt").textContent}`,6,20,"bold 15px sans-serif");
+ let y=30,i=0;
+ SH.forEach((s,k)=>{const d=S.sh[k],hh=d.cr!==undefined?70:48;cell(0,y,W,hh,"#e3e6ee");
+  tx(s.n,6,y+18,"bold 16px sans-serif");tx($("#st"+k).textContent,W-6,y+18,"bold 14px sans-serif","right","#1f5fbf");
+  tx(`Order No: ${d.o||"-"}      STD: ${d.s||"-"}      Type: ${d.t||"-"}      Operator: ${d.p||"-"}`,6,y+39,"bold 15px sans-serif");
+  if(d.cr!==undefined)tx(`Tea 2 →  Order No: ${d.o2||"-"}      STD: ${d.s2||"-"}      Type: ${d.t2||"-"}`,6,y+60,"bold 15px sans-serif","left","#1a7a3a");y+=hh;
+  ["Time","Counter","Output","Total","Scrap"].forEach((t,j)=>{cell(B[j],y,B[j+1]-B[j],16,"#e3e6ee");tx(t,(B[j]+B[j+1])/2,y+12,bf,"center")});
+  for(let j=0;j<30;j++){cell(298+j*24,y,24,16,"#e3e6ee");tx(String(j*2+2),310+j*24,y+12,bf,"center")}
+  cell(GE,y,44,16,"#e3e6ee");tx("Down",GE+22,y+12,bf,"center");cell(DE,y,126,16,"#e3e6ee");tx("Breakdown",DE+63,y+12,bf,"center");y+=16;
+  s.r.forEach(l=>{const ch=T[i].children,r=S.r[i]||{c:{}},oc=ch[2];
+   for(let j=0;j<5;j++)cell(B[j],y,B[j+1]-B[j],22,d.cr===undefined?null:(i-k*8>=d.cr?"#c9ecd3":"#d3e0f7"));
+   tx(l,32,y+15,"bold 11px sans-serif","center");tx(r.r||"",B[1]+38,y+16,bg,"center");
+   tx(oc.textContent,B[2]+29,y+16,bg,"center",oc.classList.contains("ok")?"#1a8a3a":oc.classList.contains("bad")?"#c62828":"#111");
+   tx(ch[3].textContent,B[3]+31,y+16,bg,"center");tx(r.s||"",B[4]+19,y+16,bg,"center");
+   for(let j=0;j<30;j++){const v=(r.c||{})[j];cell(298+j*24,y,24,22,v?"#ffd27a":null);if(v)tx(v,310+j*24,y+15,bf,"center")}
+   cell(GE,y,44,22);tx(ch[35].textContent,GE+22,y+16,"bold 12px sans-serif","center","#c62828");
+   cell(DE,y,126,22);tx(ch[36].textContent,DE+3,y+15,"10px sans-serif","left","#111",120);y+=22;i++})});
+ tx("Breakdown: "+(S.dsum||"-"),6,y+18,"bold 12px sans-serif","left","#111",W-12);
+ if(S.n[0])tx("Day notes: "+S.n[0],6,y+36,"12px sans-serif","left","#111",W-12);
+ if(S.n[1])tx("Night notes: "+S.n[1],6,y+52,"12px sans-serif","left","#111",W-12);
+ {const u=[...new Set(Object.values(S.r).flatMap(r=>Object.values(r.c||{})))];if(u.length)tx("Codes: "+u.map(c=>c+" = "+CODES.find(x=>x.split(" ")[0]===c).slice(c.length+1)).join("  ·  "),6,y+72,"11px sans-serif","left","#555",W-12)}
+ {const cy=y+106,ch=150,tg=(+S.speed||0)*60*.85,os=T.map(t=>parseInt(t.children[2].textContent)),mx=Math.max(tg,...os.filter(v=>!isNaN(v)),1)*1.1,bw=(W-20)/24,yy=v=>cy+ch-(v/mx)*ch;
+  tx("Hourly output vs target ("+Math.round(tg).toLocaleString()+"/hr)  |  red = down time left (min)",6,cy-8,"bold 12px sans-serif");let q=0;
+  SH.forEach((s,k)=>s.r.forEach((l,j)=>{const v=os[q],x0=10+q*bw,bb=S.sh[k].cr!==undefined&&j>=S.sh[k].cr;if(!isNaN(v)){g.fillStyle=bb?"#2e9e4f":"#1f5fbf";g.fillRect(x0+3,yy(v),bw-6,cy+ch-yy(v));tx(String(v),x0+bw/2,yy(v)-3,"bold 9px sans-serif","center")}tx(l.slice(0,2),x0+bw/2,cy+ch+12,"10px sans-serif","center","#555");const d=T[q].children[35].textContent;if(d)tx(d.replace("~",""),x0+bw/2,cy+ch+25,"bold 9px sans-serif","center","#c62828");q++}));
+  g.strokeStyle="#c62828";g.lineWidth=1.5;g.setLineDash([6,4]);g.beginPath();g.moveTo(10,yy(tg));g.lineTo(W-10,yy(tg));g.stroke();g.setLineDash([])}
+ {const BL=bdRows(S),by=y+306,mx=Math.max(...BL.map(q=>q[1]),1);tx("Machine breakdown (minutes)",6,by-8,"bold 12px sans-serif");BL.forEach((q,j)=>{const y2=by+j*20,w=(W-470)*q[1]/mx;tx(q[0],6,y2+13,"11px sans-serif","left","#111",370);g.fillStyle=q[0].startsWith("Unassigned")?"#9aa3ad":"#e8710a";g.fillRect(390,y2+2,w,14);tx(q[1]+" min",396+w,y2+13,"bold 11px sans-serif")});if(!BL.length)tx("No breakdown marked",6,by+13,"11px sans-serif","left","#555")}
+ return c}
+async function shareImgs(all){toast("Preparing image…");const cur=S.machine,out=[];
+ for(const nm of(all?P.slice():[cur])){if(nm!==S.machine){save();open_(S.date,nm,S.speed)}const cv=draw(),b=await new Promise(r=>cv.toBlob(r,"image/png"));out.push({b,n:S.machine+"-"+S.date,u:cv.toDataURL("image/png")})}
+ if(S.machine!==cur)open_(S.date,cur,S.speed);
+ const files=out.map(o=>new File([o.b],o.n+".png",{type:"image/png"}));
+ try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:"Production report "+S.date});return}}catch(e){if(e&&e.name==="AbortError")return;er0=(e&&e.name)||"share_error"}
+ let dl=null,ok=0,er="";try{dl=await claude.use("downloads")}catch(e){}
+ if(dl){for(const o of out){try{await dl.save({filename:o.n+".png",data:o.b});ok++}catch(e){er=(e&&e.code)||"error";if(er==="declined")return}}if(ok){toast("Saved ✓ Gallery/Files → share to WhatsApp");return}}
+ if(typeof claude==="undefined"){for(const o of out){const a=document.createElement("a");a.href=o.u;a.download=o.n+".png";document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400))}toast("Downloaded");return}
+ showOv(out,er||er0||"no_share_support")}
+function showOv(a,er){const o=$("#ov");o.innerHTML='<button id="oc">✕ Close</button> <button id="owa">📲 Send report text to WhatsApp</button> <span>Take a phone screenshot, or long-press the image → Save / Share to WhatsApp'+(er?" (save blocked: "+er+")":"")+'</span>'+a.map(x=>`<img src="${x.u}"><a href="${x.u}" download="${x.n}.png" style="display:block;padding:8px;font-weight:700">⬇ Download photo</a>`).join("");o.style.display="block";$("#oc").onclick=()=>o.style.display="none";$("#owa").onclick=waSend}
+function layout(){
+ const W=innerWidth,H=innerHeight,rot=mode==="rot"||(mode==="auto"&&H>W),a=$("#app"),w=rot?H:W,h=rot?W:H;
+ a.style.width=w+"px";a.style.height=h+"px";a.style.transform=rot?"rotate(90deg)":"none";a.style.left=rot?W+"px":"0";
+ fitS=(w-6)/1190;fit();
+}
+function fit(){const s=fitS*z;$("#wrap").style.width=1190*s+"px";$("#st").style.transform=`scale(${s})`;$("#wrap").style.height=$("#st").offsetHeight*s+"px"}
+// palette
+$("#pal").innerHTML='<button id="er">⌫ Erase</button><button id="rg">Range: off</button>'+CODES.map(c=>`<button data-code="${c.split(" ")[0]}" title="${c}">${c.split(" ")[0]}</button>`).join("")+'<span id="nm">Pick a code, then tap cells (each = 2 min)</span>';
+function setSel(c){sel=c;pend=null;document.querySelectorAll(".pd").forEach(e=>e.classList.remove("pd"));
+ document.querySelectorAll("#pal button[data-code]").forEach(b=>b.classList.toggle("on",b.dataset.code===c));$("#er").classList.toggle("on",c==="");
+ $("#nm").textContent=c===null?"Pick a code, then tap cells (each = 2 min)":c===""?"Eraser":CODES.find(x=>x.split(" ")[0]===c)}
+$("#pal").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="er")setSel(sel===""?null:"");else if(b.id==="rg"){rng=!rng;pend=null;b.textContent="Range: "+(rng?"on":"off");b.classList.toggle("on",rng);toast(rng?"Tap start cell, then end cell":"Single tap mode")}
+ else setSel(sel===b.dataset.code?null:b.dataset.code)};
+function paint(i,c,code){const r=S.r[i]||(S.r[i]={c:{}});r.c=r.c||{};if(code)r.c[c]=code;else delete r.c[c];const td=T[i].children[5+c];td.textContent=code||"";td.classList.toggle("f",!!code)}
+$("#st").addEventListener("click",e=>{const td=e.target.closest("td.g");if(!td)return;
+ if(sel===null){toast("Select a code first");return}
+ const i=+td.parentNode.dataset.i,c=+td.dataset.c,r=S.r[i]||{c:{}};
+ if(rng){if(pend&&pend.i===i){const a=Math.min(pend.c,c),b=Math.max(pend.c,c);for(let k=a;k<=b;k++)paint(i,k,sel||null);pend=null;document.querySelectorAll(".pd").forEach(x=>x.classList.remove("pd"))}
+  else{document.querySelectorAll(".pd").forEach(x=>x.classList.remove("pd"));pend={i,c};td.classList.add("pd")}}
+ else paint(i,c,(r.c&&r.c[c]===sel)||sel===""?null:sel);update();
+ save()});
+$("#st").addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.n!==undefined)S.n[+t.dataset.n]=t.value;
+ else if(t.dataset.k!==undefined)S.sh[+t.dataset.k][t.dataset.f]=t.value;
+ else if(t.dataset.f){const i=+t.closest("tr").dataset.i;(S.r[i]||(S.r[i]={c:{}}))[t.dataset.f]=t.value;update()}
+ save()});
+$("#sp").oninput=e=>{S.speed=+e.target.value||0;update();save()};
+$("#op").oninput=e=>{S.open=e.target.value;update();save()};
+$("#dt").onchange=()=>{save();open_($("#dt").value||today(),S.machine,S.speed)};
+$("#mc").onchange=()=>{const nn=$("#mc").value.trim()||S.machine;if(nn===S.machine)return;if(P.includes(nn)){toast("That name is already used");$("#mc").value=S.machine;return}try{localStorage.removeItem(key)}catch(e){}P[P.indexOf(S.machine)]=nn;S.machine=nn;key="ps1:"+S.date+"|"+nn;sl(S.date);save();renderTabs(nn)};
+$("#zp").onclick=()=>{z=Math.min(3,z+.25);fit()};
+$("#zm").onclick=()=>{z=Math.max(.5,z-.25);fit()};
+$("#rt").onclick=()=>{mode=mode==="auto"?"off":mode==="off"?"rot":"auto";$("#rt").textContent="↻ "+(mode==="auto"?"Auto":mode==="off"?"Normal":"Sideways");layout()};
+let cl=0;$("#cl").onclick=()=>{if(!cl){cl=1;$("#cl").textContent="Sure?";setTimeout(()=>{cl=0;$("#cl").textContent="Clear"},2500);return}
+ cl=0;$("#cl").textContent="Clear";S=fresh(S.date,S.machine,S.speed);save();open_(S.date,S.machine,S.speed)};
+$("#cp").onclick=()=>{const L=[`${S.machine} – ${S.date}`,`Speed ${S.speed} | Target/hr ${$("#tg").textContent}`];
+ SH.forEach((s,k)=>L.push(`${s.n}: ${(S.sh[k].tot||0).toLocaleString()}${S.sh[k].o?" ("+S.sh[k].o+")":""}${S.sh[k].p?" – "+S.sh[k].p:""}`));
+ L.push("Grand total: "+(S.grand||0).toLocaleString());L.push("Breakdown: "+(S.dsum||"-"));if(S.n[0])L.push("Day: "+S.n[0]);if(S.n[1])L.push("Night: "+S.n[1]);
+ const t=L.join("\n");const fb=()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copied")}catch(e){toast("Copy not allowed")}x.remove()};
+ try{navigator.clipboard.writeText(t).then(()=>toast("Copied"),fb)}catch(e){fb()}};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p!==undefined){save();open_(S.date,P[+b.dataset.p],S.speed)}
+ else if(b.id==="ap"){save();const l=P[P.length-1],mt=l.match(/^(.*?)(\d+)$/),nn=mt?mt[1]+String(+mt[2]+1).padStart(mt[2].length,"0"):l+" 2";P.push(nn);sl(S.date);open_(S.date,nn,S.speed)}
+ else if(b.id==="rp"){if(P.length<2){toast("Need at least one page");return}if(!rm){rm=1;b.textContent="Sure?";setTimeout(()=>{rm=0;renderTabs(S.machine)},2500);return}rm=0;try{localStorage.removeItem(key)}catch(e){}P.splice(P.indexOf(S.machine),1);sl(S.date);open_(S.date,P[0],S.speed)}};
+$("#shs").onclick=e=>{const b=e.target.closest("button");if(!b)return;vs=+b.dataset.v;vw();fit()};$("#st").addEventListener("click",e=>{const td=e.target.closest("td.tm");if(!td)return;const tr=td.parentNode,i=+tr.dataset.i,k=+tr.dataset.s,j=i-k*8,d=S.sh[k];if(j===0){toast("Tea 2 can't start at the first hour");return}if(d.cr===j){delete d.cr;toast("Changeover removed")}else{d.cr=j;toast("Tea 2 starts from "+td.textContent)}update();save()});
+$("#xl").onclick=exportXl;$("#wa").onclick=waSend;$("#sh1").onclick=()=>shareImgs(false);$("#sha").onclick=()=>shareImgs(true);
+addEventListener("resize",layout);
+let last={};try{last=JSON.parse(localStorage.getItem("ps_last"))||{}}catch(e){}
+PP=last.p||[];S=fresh(today(),last.m||"PT 01",last.sp||140);
+open_(today(),last.m||"PT 01",last.sp||140);
+</script></body></html>
